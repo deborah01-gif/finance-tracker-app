@@ -1,0 +1,4 @@
+import React, {useMemo} from 'react'
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
+function buildData(transactions){ const sorted=[...transactions].sort((a,b)=>new Date(a.date)-new Date(b.date)); let cum=0; const map={}; for(const t of sorted){ cum += (t.type==='credit'? t.amount : -t.amount); map[t.date]=cum } return Object.keys(map).map(d=>({date:d,balance:+map[d].toFixed(2)})) }
+export default function BalanceChart({transactions}){ const data = useMemo(()=> buildData(transactions), [transactions]); return (<ResponsiveContainer><LineChart data={data} margin={{top:10,right:10,left:-10,bottom:0}}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="date"/><YAxis/><Tooltip formatter={v=>v.toLocaleString(undefined,{style:'currency',currency:'USD'})}/><Line type="monotone" dataKey="balance" stroke="#6366f1" strokeWidth={3} dot={{r:2}}/></LineChart></ResponsiveContainer>) }
